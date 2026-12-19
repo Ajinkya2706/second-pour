@@ -1,0 +1,110 @@
+[
+  {
+    "name": "Yirgacheffe",
+    "origin": "Ethiopia",
+    "notes": "Jasmine, citrus, honey",
+    "roast": "Light",
+    "price": 600,
+    "mrp": 750,
+    "art": [0]
+  },
+  {
+    "name": "Antigua",
+    "origin": "Guatemala",
+    "notes": "Chocolate, toffee, caramel",
+    "roast": "Dark",
+    "price": 675,
+    "mrp": 750,
+    "art": [1]
+  },
+  {
+    "name": "Tarrazú",
+    "origin": "Costa Rica",
+    "notes": "Mango, lime, cane sugar",
+    "roast": "Light",
+    "price": 680,
+    "mrp": 800,
+    "art": [2]
+  },
+  {
+    "name": "Huila",
+    "origin": "Colombia",
+    "notes": "Red plum, brown sugar, fig",
+    "roast": "Medium",
+    "price": 560,
+    "mrp": 700,
+    "art": [3]
+  },
+  {
+    "name": "Mandheling",
+    "origin": "Sumatra",
+    "notes": "Clove, cedar, dark cocoa",
+    "roast": "Dark",
+    "price": 630,
+    "mrp": 700,
+    "art": [4]
+  },
+  {
+    "name": "Mount Kenya AA",
+    "origin": "Kenya",
+    "notes": "Blackcurrant, orange, cherry",
+    "roast": "Light",
+    "price": 765,
+    "mrp": 900,
+    "art": [5]
+  },
+  {
+    "name": "Santa Ana",
+    "origin": "El Salvador",
+    "notes": "Almond, milk chocolate, malt",
+    "roast": "Medium",
+    "price": 520,
+    "mrp": 650,
+    "art": [6]
+  },
+  {
+    "name": "Cajamarca",
+    "origin": "Peru",
+    "notes": "Caramel, apple, nougat",
+    "roast": "Medium",
+    "price": 585,
+    "mrp": 650,
+    "art": [7]
+  },
+  {
+    "name": "Copán",
+    "origin": "Honduras",
+    "notes": "Lemon, vanilla, cream",
+    "roast": "Medium",
+    "price": 640,
+    "mrp": 800,
+    "art": [8]
+  },
+  {
+    "name": "Sunrise Duo",
+    "origin": "Ethiopia + Kenya",
+    "notes": "Floral, berry, citrus",
+    "roast": "Light",
+    "price": 1200,
+    "mrp": 1650,
+    "art": [0, 5]
+  },
+  {
+    "name": "Midnight Duo",
+    "origin": "Guatemala + Sumatra",
+    "notes": "Chocolate, toffee, spice",
+    "roast": "Dark",
+    "price": 1150,
+    "mrp": 1450,
+    "art": [1, 4]
+  },
+  {
+    "name": "Slow Sunday Duo",
+    "origin": "Colombia + Peru",
+    "notes": "Plum, caramel, apple",
+    "roast": "Medium",
+    "price": 999,
+    "mrp": 1350,
+    "art": [3, 7]
+  }
+]
