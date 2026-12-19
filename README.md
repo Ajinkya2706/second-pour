@@ -32,9 +32,26 @@ An existing compatible Chromium executable can be selected with `CHROMIUM_PATH`.
 
 The warm palette and illustrated landscape echo printed coffee packaging. Product colours help distinguish origins. The checkout uses simpler panels and keeps the final amount visible in a desktop sidebar or a mobile payment bar.
 
-React, strict TypeScript and Vite keep the app static. React Router handles direct screen visits. The reducer and context share a small bag model while payment inputs stay local. CSS Modules scope the catalogue, with shared CSS for controls and layouts. The images were generated for this project. DM Sans and Bricolage Grotesque are bundled via Fontsource, with icons from Lucide.
+React, strict TypeScript and Vite keep the app static. React Router handles direct screen visits. The reducer and context share a small bag model while payment inputs stay local. Tailwind CSS v4 runs through the Vite plugin. The theme and inclusive breakpoints live in `src/styles.css`. Shared controls use Tailwind component styles and the original browser defaults are preserved by omitting Preflight. Custom CSS handles the illustration masks and motion. The images were generated for this project. DM Sans and Bricolage Grotesque are bundled via Fontsource, with icons from Lucide.
 
 - The catalogue stores whole rupees. The pricing function converts to integer paise and rounds percentage savings once. Offer minimums and free delivery use the pre-coupon selling subtotal. Exactly ₹999 still incurs ₹49 delivery. COD uses the final payable amount and requires less than ₹5,000.
 - Local storage holds bag lines and a coupon code. Session storage holds a mock receipt so checkout can safely clear the bag on confirmation. A completed order cannot be paid again by navigating back. Payment fields and address edits are never persisted by the app.
 - Offer dates are fixtures. FIRSTCUP is expired by design. The other four run through 31 December 2028 in India.
 - The browser checks use desktop and mobile viewport sizes in Chromium. Further work would include real-device and screen-reader testing, smaller image downloads, and testing with more browsers.
+
+## Component map
+
+- `src/app/Layout.tsx` owns the header, grind guide and persistent footer.
+- `src/features/Catalog.tsx` handles catalogue state and filtering. `ProductCard.tsx` renders each result.
+- `src/features/Bag.tsx`, `Coupons.tsx` and `Success.tsx` own their respective screens.
+- `src/features/checkout/Checkout.tsx` coordinates submission. Address editing, payment fields and the responsive summary are separate components.
+- `src/shared/` contains the reusable button, dialog, product artwork, navigation and order breakdown.
+- `src/domain/` contains the pricing and validation rules. Styling changes should leave these modules untouched.
+
+The original assignment plan is retained as a planning record. The Tailwind migration supersedes its CSS Modules proposal.
+
+## Visual regression checks
+
+Run `npm run test:visual` separately from the functional journeys. The 24 reference captures come from the pre-migration version in Linux Chromium. Font rendering varies by operating system and browser version. Use a matching environment for pixel comparisons. Review differences in `test-results/` before updating any snapshots.
+
+The checks fix the clock and hide transient notices and the random receipt ID line. They compare the catalogue across eight widths, plus the bag, offers, checkout, payment forms, dialogs and receipt. Two blurred dialog backdrops allow a small colour tolerance. Layout changes still fail the test.

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArrowDownUp, Check, Plus, Search, X } from "lucide-react";
+import { ArrowDownUp, Search, X } from "lucide-react";
 import {
   grinds,
   discount,
@@ -9,7 +9,8 @@ import {
 } from "../domain/shop";
 import { Dialog, Pack } from "../shared/ui";
 import { useShop } from "../app/store";
-import styles from "./Catalog.module.css";
+import { Button } from "../shared/Button";
+import { ProductCard } from "./ProductCard";
 export const grindInfo = [
   "For grinding fresh at home",
   "Fine · Espresso machine or moka pot",
@@ -41,9 +42,9 @@ function Picker({ p, close }: { p: Product; close: () => void }) {
           </span>
         </label>
       ))}
-      <button
+      <Button
+        fullWidth
         disabled={!grind}
-        className="primary wide"
         onClick={() => {
           change({ type: "edit", line: { id: p.name, grind, qty: 1 } });
           notify(p.name + " added to your bag.");
@@ -51,7 +52,7 @@ function Picker({ p, close }: { p: Product; close: () => void }) {
         }}
       >
         Add to bag · {money(p.price * 100)}
-      </button>
+      </Button>
     </Dialog>
   );
 }
@@ -90,19 +91,24 @@ export function Catalog() {
     .sort(sorts[sort]);
   return (
     <>
-      <section className={styles.banner}>
+      <section className="coffee-banner relative isolate overflow-hidden rounded-[22px] flex items-center min-h-[218px] px-[4%] py-[38px] compact:p-6 compact:min-h-[180px] small:p-5 small:min-h-[155px] small:rounded-2xl">
         <div>
-          <b className="eyebrow">Small-batch specialty coffee</b>
-          <h1>
-            Shop coffee<span>.</span>
+          <b className="uppercase text-[12px] tracking-[.15em] text-[#a23310] small:text-[9px] small:tracking-[.08em]">
+            Small-batch specialty coffee
+          </b>
+          <h1 className="text-[clamp(52px,5.9vw,88px)] tracking-[-.065em] my-1.5 small:text-[39px] small:max-w-[150px] small:leading-[.96]">
+            Shop coffee<span className="text-[#ed5119]">.</span>
           </h1>
-          <p>Freshly roasted. Ground your way.</p>
+          <p className="m-0 text-[#594031] text-[18px] compact:text-[15px] small:hidden">
+            Freshly roasted. Ground your way.
+          </p>
         </div>
       </section>
-      <div className={styles.tools}>
-        <div className={styles.filters}>
+      <div className="flex items-center gap-2.5 justify-between mt-7 mb-[22px] flex-wrap compact:my-[18px]">
+        <div className="flex items-center gap-2.5 compact:w-full small:gap-[5px] tiny:flex-wrap">
           {["All", "Light", "Medium", "Dark"].map((r) => (
             <button
+              className="catalog-control px-5 py-2.5 laptop:px-[15px] laptop:py-[9px] small:px-0.5 small:py-1.5 small:text-[13px] small:flex-1 small:first:flex-[1.3] aria-pressed:bg-ink aria-pressed:text-white aria-pressed:border-ink"
               key={r}
               aria-pressed={roast === r}
               onClick={() => setRoast(r)}
@@ -111,8 +117,8 @@ export function Catalog() {
             </button>
           ))}
         </div>
-        <div className={styles.actions}>
-          <label>
+        <div className="flex items-center gap-2.5 compact:w-full small:gap-[5px] tiny:flex-col">
+          <label className="catalog-search">
             <Search size={18} />
             <input
               type="search"
@@ -122,7 +128,7 @@ export function Catalog() {
               onChange={(e) => search(e.target.value)}
             />
           </label>
-          <label>
+          <label className="catalog-search">
             <ArrowDownUp size={17} />
             <select
               value={sort}
@@ -158,46 +164,19 @@ export function Catalog() {
           </button>
         </div>
       ) : (
-        <div className={styles.grid}>
-          {list.map((p) => {
+        <div className="grid grid-cols-4 laptop:grid-cols-3 compact:grid-cols-2 tiny:grid-cols-1 gap-y-[42px] gap-x-[22px] small:gap-y-7 small:gap-x-3">
+          {list.map((p, index) => {
             const count = bag.lines
               .filter((l) => l.id === p.name)
               .reduce((n, l) => n + l.qty, 0);
             return (
-              <article key={p.name}>
-                <button
-                  className={styles.photo}
-                  onClick={() => pick(p)}
-                  aria-label={"Choose grind for " + p.name}
-                >
-                  <Pack p={p} />
-                  <b>{discount(p)}% off</b>
-                  <span>{p.art.length === 2 ? "2 × " : ""}250 g</span>
-                </button>
-                <div className={styles.meta}>Second Pour · {p.origin}</div>
-                <h2>{p.name}</h2>
-                <p>
-                  {p.roast} roast · {p.notes}
-                </p>
-                <div className={"row " + styles.buy}>
-                  <div>
-                    <strong>{money(p.price * 100)}</strong>{" "}
-                    <s>{money(p.mrp * 100)}</s>
-                  </div>
-                  <button aria-label={"Add " + p.name} onClick={() => pick(p)}>
-                    {count ? (
-                      <>
-                        <Check size={16} />
-                        {count} in bag
-                      </>
-                    ) : (
-                      <>
-                        Add <Plus size={17} />
-                      </>
-                    )}
-                  </button>
-                </div>
-              </article>
+              <ProductCard
+                key={p.name}
+                p={p}
+                count={count}
+                index={index}
+                pick={pick}
+              />
             );
           })}
         </div>

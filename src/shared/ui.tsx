@@ -39,6 +39,7 @@ export function Dialog({
   }, []);
   return (
     <dialog
+      className="w-[min(460px,94%)] border-0 p-0 rounded-[22px] text-inherit bg-cream max-h-[92dvh] backdrop:bg-[#25160d80] backdrop:backdrop-blur-[3px] phone:mx-auto phone:mt-auto phone:mb-(--footer-height) phone:max-h-[calc(100dvh-var(--footer-height)-12px)] phone:w-full phone:max-w-full phone:rounded-b-none"
       ref={ref}
       aria-labelledby="modal-title"
       onCancel={close}
@@ -46,7 +47,7 @@ export function Dialog({
         if (e.target === ref.current) close();
       }}
     >
-      <div className="modal">
+      <div className="p-6 phone:p-4 [&_section]:mt-[25px]">
         <div className="row">
           <h2 id="modal-title">{title}</h2>
           <button aria-label="Close" className="icon" onClick={close}>
@@ -66,10 +67,18 @@ export function Back({ bag = false }) {
     </Link>
   );
 }
-export function Summary({ children }: { children?: ReactNode }) {
+export function Summary({
+  children,
+  className = "",
+}: {
+  children?: ReactNode;
+  className?: string;
+}) {
   const { q } = useShop();
   return (
-    <aside className="panel summary">
+    <aside
+      className={"panel sticky top-[18px] [&>.row]:mt-[18px] " + className}
+    >
       <h2>Order summary</h2>
       <div className="row">
         Total MRP ({q.count})<span>{money(q.mrp)}</span>

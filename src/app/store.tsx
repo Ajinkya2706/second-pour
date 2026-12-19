@@ -96,7 +96,14 @@ export function Provider({ children }: { children: ReactNode }) {
     <Context.Provider value={{ bag, q, change, receipt, finish, notify }}>
       {warning && <div role="alert">{warning}</div>}
       {children}
-      <div role="status" className={notice ? "toast" : ""}>
+      <div
+        role="status"
+        className={
+          notice
+            ? "toast pointer-events-none fixed bottom-[calc(var(--footer-height)+16px)] left-1/2 -translate-x-1/2 bg-ink text-white rounded-2xl py-4 px-[22px] z-10 w-max max-w-[92%] shadow-[0_4px_25px_#39221224]"
+            : ""
+        }
+      >
         {notice}
       </div>
     </Context.Provider>
