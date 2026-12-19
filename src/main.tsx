@@ -62,6 +62,7 @@ function App() {
           <Route path="*" element={<Navigate replace to="/" />} />
         </Routes>
       </main>
+      <footer>Made with ❤️ by Ajinkya</footer>
       {guide && (
         <Dialog title="Grind guide" close={() => show(false)}>
           {grinds.map((g, i) => (

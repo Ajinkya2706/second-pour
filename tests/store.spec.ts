@@ -12,6 +12,15 @@ test("shop, refresh, redeem, retry, confirm and reset", async ({
 }, info) => {
   const shot = async (name: string) => {
     await page.evaluate(() => document.fonts.ready);
+    const footer = page.getByRole("contentinfo");
+    await expect(footer).toHaveText("Made with ❤️ by Ajinkya");
+    await expect(footer).toBeInViewport({ ratio: 1 });
+    if (name === "04-checkout") {
+      const button = await page.locator(".paybox .primary").boundingBox();
+      expect(button!.y + button!.height).toBeLessThanOrEqual(
+        (await footer.boundingBox())!.y,
+      );
+    }
     expect(
       await page.evaluate(() => document.body.scrollWidth <= innerWidth),
     ).toBe(true);
@@ -19,6 +28,7 @@ test("shop, refresh, redeem, retry, confirm and reset", async ({
       await page.screenshot({
         path: "screenshots/" + info.project.name + "-" + name + ".jpg",
         fullPage: name !== "04-checkout",
+        style: name === "04-checkout" ? "" : "footer { position: static; }",
         quality: 85,
         animations: "disabled",
       });

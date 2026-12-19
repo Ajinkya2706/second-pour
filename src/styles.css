@@ -5,6 +5,8 @@
   --ink: #2c201b;
   --orange: #c2380c;
   --line: #ded6ca;
+  --footer-height: calc(38px + env(safe-area-inset-bottom, 0px));
+  scroll-padding-bottom: var(--footer-height);
   --heading: "Bricolage Grotesque Variable", sans-serif;
   accent-color: var(--orange);
 }
@@ -93,7 +95,21 @@ em {
   margin: auto;
 }
 main {
-  padding: 28px 0 80px;
+  padding: 28px 0 calc(80px + var(--footer-height));
+}
+footer {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 4;
+  height: var(--footer-height);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  display: grid;
+  place-items: center;
+  background: #fffcf6;
+  border-top: 1px solid var(--line);
+  color: #594031;
+  font-size: 13px;
+  font-weight: 600;
 }
 .shipping,
 .bag,
@@ -299,7 +315,7 @@ select {
 }
 .toast {
   position: fixed;
-  bottom: 24px;
+  bottom: calc(var(--footer-height) + 16px);
   left: 50%;
   transform: translateX(-50%);
   background: var(--ink);
@@ -488,13 +504,13 @@ fieldset section + section {
   }
   .paybox {
     position: fixed;
-    bottom: 0;
+    bottom: var(--footer-height);
     top: auto;
     left: 0;
     right: 0;
     background: #fffdf8;
     box-shadow: 0 -3px 20px #382e2217;
-    padding: 8px 5% max(12px, env(safe-area-inset-bottom));
+    padding: 8px 5% 12px;
     max-height: 76dvh;
     overflow: auto;
     z-index: 3;
@@ -515,7 +531,7 @@ fieldset section + section {
     margin-top: 4px;
   }
   html {
-    scroll-padding-bottom: 150px;
+    scroll-padding-bottom: calc(150px + var(--footer-height));
   }
 }
 @media (max-width: 680px) {
@@ -578,7 +594,8 @@ fieldset section + section {
     flex: 1;
   }
   dialog {
-    margin: auto auto 0;
+    margin: auto auto var(--footer-height);
+    max-height: calc(100dvh - var(--footer-height) - 12px);
     width: 100%;
     max-width: 100%;
     border-radius: 22px 22px 0 0;
