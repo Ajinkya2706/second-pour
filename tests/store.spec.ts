@@ -24,7 +24,7 @@ test("shop, refresh, redeem, retry, confirm and reset", async ({
     expect(
       await page.evaluate(() => document.body.scrollWidth <= innerWidth),
     ).toBe(true);
-    if (process.env.CAPTURE)
+    if (process.env.CAPTURE === "1" || process.env.CAPTURE === name)
       await page.screenshot({
         path: "screenshots/" + info.project.name + "-" + name + ".jpg",
         fullPage: name !== "04-checkout",
@@ -91,4 +91,34 @@ test("address validation, test card, banking and COD", async ({ page }) => {
   expect(
     await page.evaluate(() => JSON.stringify([localStorage, sessionStorage])),
   ).not.toMatch(/4111111111111111|411001/);
+});
+
+test("copy a coupon, paste it and apply it", async ({
+  page,
+  context,
+}, info) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await add(page);
+  await page.getByLabel("Increase Yirgacheffe").click();
+  await page.getByText("Browse coupons").click();
+  const cards = page.getByRole("article");
+  await expect(cards).toHaveCount(5);
+  const positions = await cards.evaluateAll((nodes) =>
+    nodes.map((node) => node.getBoundingClientRect().top),
+  );
+  for (const i of [0, 2]) {
+    expect(positions[i] === positions[i + 1]).toBe(
+      info.project.name === "desktop",
+    );
+  }
+  await page.getByRole("button", { name: "Copy POUR15" }).click();
+  await expect(
+    page.getByRole("button", { name: "POUR15 copied" }),
+  ).toBeVisible();
+  const input = page.getByLabel("Coupon code");
+  await input.focus();
+  await page.keyboard.press("ControlOrMeta+v");
+  await expect(input).toHaveValue("POUR15");
+  await page.getByRole("button", { name: "Apply", exact: true }).click();
+  await expect(page.getByText("₹1,020")).toBeVisible();
 });
