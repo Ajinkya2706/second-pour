@@ -48,8 +48,6 @@ React, strict TypeScript and Vite keep the app static. React Router handles dire
 - `src/shared/` contains the reusable button, dialog, product artwork, navigation and order breakdown.
 - `src/domain/` contains the pricing and validation rules. Styling changes should leave these modules untouched.
 
-The original assignment plan is retained as a planning record. The Tailwind migration supersedes its CSS Modules proposal.
-
 ## Visual regression checks
 
 Run `npm run test:visual` separately from the functional journeys. The 24 reference captures come from the pre-migration version in Linux Chromium. Font rendering varies by operating system and browser version. Use a matching environment for pixel comparisons. Review differences in `test-results/` before updating any snapshots.
